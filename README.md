@@ -126,4 +126,4 @@ nix build                                        # package, runs the tests
 
 ## License
 
-MIT. Bundled fonts are SIL OFL. Not affiliated with 8BitDo.
+[MITNC-1.0](LICENSE) (MIT + NO CLAUDE). Bundled fonts are SIL OFL. Not affiliated with 8BitDo.

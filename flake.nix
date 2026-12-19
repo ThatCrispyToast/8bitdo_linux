@@ -6,7 +6,12 @@
   outputs = { self, nixpkgs }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
-      forAll = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+      forAll = f: nixpkgs.lib.genAttrs systems (system: f (import nixpkgs {
+        inherit system;
+        # MITNC-1.0 is not a free license by nixpkgs' definition; let this
+        # flake build its own package without allowUnfree.
+        config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "eightbitdo";
+      }));
       mkPackage = pkgs: pkgs.python3Packages.buildPythonApplication {
         pname = "eightbitdo";
         version = "0.1.0";
@@ -29,7 +34,14 @@
         meta = with pkgs.lib; {
           description = "Configure the 8BitDo Retro 87 keyboard and Retro R8 mouse";
           homepage = "https://github.com/ThatCrispyToast/8bitdo_linux";
-          license = licenses.mit;
+          license = {
+            shortName = "MITNC-1.0";
+            fullName = "MIT + NO CLAUDE License 1.0";
+            spdxId = "LicenseRef-MITNC-1.0";
+            url = "https://github.com/the-shop/mitnc";
+            free = false;
+            redistributable = true;
+          };
           mainProgram = "8bitdo-cfg";
           platforms = platforms.linux;
         };
